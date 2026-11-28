@@ -31,8 +31,9 @@ export default function Hero() {
       <div className="cyber-grids"></div>
 
 <div className="hologram-scanner">
-  <ParticleGlobe />
 </div>
+  <ParticleGlobe />
+
 {/* <div className="hologram-scanner"> */}
 
       {/* Content */}
