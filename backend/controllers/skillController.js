@@ -5,7 +5,9 @@ const Skill = require("../models/Skill");
 // @access  Public
 const getSkills = async (req, res) => {
   try {
-    const skills = await Skill.find().sort({ order: 1, createdAt: 1 });
+    const skills = await Skill.find()
+      .select("name icon order")
+      .sort({ order: 1, createdAt: 1 });
     res.json(skills);
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -56,7 +58,7 @@ const updateSkill = async (req, res) => {
         order: req.body.order !== undefined ? Number(req.body.order) : skill.order,
       },
       { new: true, runValidators: true }
-    );
+    ).select("name icon order");
 
     res.json(updated);
   } catch (error) {
