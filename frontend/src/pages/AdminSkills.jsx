@@ -3,7 +3,7 @@ import AdminNav from "../components/AdminNav";
 import { skillsAPI } from "../services/api";
 import "./Admin.css";
 
-const emptyForm = { name: "", icon: "code", level: 80, order: 0 };
+const emptyForm = { name: "", icon: "code", order: 0 };
 
 const ICON_OPTIONS = [
   "react",
@@ -60,7 +60,6 @@ export default function AdminSkills() {
     setForm({
       name: skill.name,
       icon: skill.icon || "code",
-      level: skill.level ?? 80,
       order: skill.order ?? 0,
     });
     setEditId(skill._id);
@@ -85,7 +84,6 @@ export default function AdminSkills() {
     const payload = {
       name: form.name.trim(),
       icon: form.icon,
-      level: Number(form.level),
       order: Number(form.order),
     };
 
@@ -145,7 +143,6 @@ export default function AdminSkills() {
                 <tr>
                   <th>Name</th>
                   <th>Icon</th>
-                  <th>Level</th>
                   <th>Order</th>
                   <th>Actions</th>
                 </tr>
@@ -153,7 +150,7 @@ export default function AdminSkills() {
               <tbody>
                 {skills.length === 0 ? (
                   <tr>
-                    <td colSpan={5} style={{ textAlign: "center", color: "#555", padding: "40px" }}>
+                    <td colSpan={4} style={{ textAlign: "center", color: "#555", padding: "40px" }}>
                       No skills yet. Click "+ Add Skill" to get started.
                     </td>
                   </tr>
@@ -162,28 +159,6 @@ export default function AdminSkills() {
                     <tr key={skill._id}>
                       <td style={{ fontWeight: 600, color: "#fff" }}>{skill.name}</td>
                       <td>{skill.icon || "code"}</td>
-                      <td>
-                        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                          <div
-                            style={{
-                              width: 80,
-                              height: 5,
-                              background: "#222",
-                              borderRadius: 99,
-                              overflow: "hidden",
-                            }}
-                          >
-                            <div
-                              style={{
-                                width: `${Math.min(100, Math.max(0, Number(skill.level) || 0))}%`,
-                                height: "100%",
-                                background: "#ff2d2d",
-                              }}
-                            />
-                          </div>
-                          <span>{skill.level}%</span>
-                        </div>
-                      </td>
                       <td>{skill.order}</td>
                       <td>
                         <div style={{ display: "flex", gap: 8 }}>
@@ -229,28 +204,15 @@ export default function AdminSkills() {
                 />
               </div>
 
-              <div className="form-row">
-                <div>
-                  <label>Icon</label>
-                  <select name="icon" value={form.icon} onChange={handleChange}>
-                    {ICON_OPTIONS.map((icon) => (
-                      <option key={icon} value={icon}>
-                        {icon}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label>Level (%)</label>
-                  <input
-                    type="number"
-                    name="level"
-                    min="0"
-                    max="100"
-                    value={form.level}
-                    onChange={handleChange}
-                  />
-                </div>
+              <div>
+                <label>Icon</label>
+                <select name="icon" value={form.icon} onChange={handleChange}>
+                  {ICON_OPTIONS.map((icon) => (
+                    <option key={icon} value={icon}>
+                      {icon}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               <div>

@@ -17,7 +17,7 @@ const getSkills = async (req, res) => {
 // @access  Private (admin)
 const createSkill = async (req, res) => {
   try {
-    const { name, icon, level, order } = req.body;
+    const { name, icon, order } = req.body;
 
     if (!name || !String(name).trim()) {
       return res.status(400).json({ message: "Skill name is required" });
@@ -26,7 +26,6 @@ const createSkill = async (req, res) => {
     const skill = await Skill.create({
       name: String(name).trim(),
       icon: icon || "code",
-      level: Number(level) || 0,
       order: Number(order) || 0,
     });
 
@@ -54,7 +53,6 @@ const updateSkill = async (req, res) => {
       {
         name: req.body.name !== undefined ? String(req.body.name).trim() : skill.name,
         icon: req.body.icon !== undefined ? req.body.icon : skill.icon,
-        level: req.body.level !== undefined ? Number(req.body.level) : skill.level,
         order: req.body.order !== undefined ? Number(req.body.order) : skill.order,
       },
       { new: true, runValidators: true }

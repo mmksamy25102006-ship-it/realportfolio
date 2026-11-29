@@ -13,12 +13,6 @@ const skillSchema = new mongoose.Schema(
       default: "code",
       trim: true,
     },
-    level: {
-      type: Number,
-      min: 0,
-      max: 100,
-      default: 0,
-    },
     order: {
       type: Number,
       default: 0,

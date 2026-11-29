@@ -38,13 +38,13 @@ const ICONS = {
 };
 
 const FALLBACK_SKILLS = [
-  { name: "React", icon: "react", level: 90 },
-  { name: "JavaScript", icon: "javascript", level: 85 },
-  { name: "CSS", icon: "css", level: 88 },
-  { name: "HTML", icon: "html", level: 95 },
-  { name: "Bootstrap", icon: "bootstrap", level: 80 },
-  { name: "Git & GitHub", icon: "github", level: 75 },
-  { name: "Vscode", icon: "vscode", level: 75 },
+  { name: "React", icon: "react" },
+  { name: "JavaScript", icon: "javascript" },
+  { name: "CSS", icon: "css" },
+  { name: "HTML", icon: "html" },
+  { name: "Bootstrap", icon: "bootstrap" },
+  { name: "Git & GitHub", icon: "github" },
+  { name: "Vscode", icon: "vscode" },
 ];
 
 function getIcon(key, name) {
@@ -91,11 +91,6 @@ export default function Skills() {
                   <Icon />
                 </div>
                 <h3>{skill.name}</h3>
-                {Number(skill.level) > 0 && (
-                  <div className="skill-level">
-                    <span style={{ width: `${Math.min(100, Number(skill.level))}%` }} />
-                  </div>
-                )}
               </div>
             );
           })}
