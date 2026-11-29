@@ -1,41 +1,6 @@
 import { useEffect, useState } from "react";
-import {
-  FaReact,
-  FaHtml5,
-  FaCss3Alt,
-  FaBootstrap,
-  FaGithub,
-  FaJs,
-  FaNodeJs,
-  FaServer,
-  FaDatabase,
-  FaPython,
-  FaFigma,
-  FaCode,
-} from "react-icons/fa";
-import { VscVscode } from "react-icons/vsc";
 import { skillsAPI } from "../services/api";
-
-const ICONS = {
-  react: FaReact,
-  javascript: FaJs,
-  js: FaJs,
-  css: FaCss3Alt,
-  html: FaHtml5,
-  bootstrap: FaBootstrap,
-  github: FaGithub,
-  "git & github": FaGithub,
-  git: FaGithub,
-  vscode: VscVscode,
-  node: FaNodeJs,
-  nodejs: FaNodeJs,
-  express: FaServer,
-  mongodb: FaDatabase,
-  database: FaDatabase,
-  python: FaPython,
-  figma: FaFigma,
-  code: FaCode,
-};
+import { getSkillIcon } from "../utils/skillIcons";
 
 const FALLBACK_SKILLS = [
   { name: "React", icon: "react" },
@@ -46,11 +11,6 @@ const FALLBACK_SKILLS = [
   { name: "Git & GitHub", icon: "github" },
   { name: "Vscode", icon: "vscode" },
 ];
-
-function getIcon(key, name) {
-  const normalized = String(key || name || "code").toLowerCase().trim();
-  return ICONS[normalized] || FaCode;
-}
 
 export default function Skills() {
   const [skills, setSkills] = useState([]);
@@ -84,7 +44,7 @@ export default function Skills() {
 
         <div className="skills-grid">
           {visibleSkills.map((skill, index) => {
-            const Icon = getIcon(skill.icon, skill.name);
+            const Icon = getSkillIcon(skill.icon || skill.name);
             return (
               <div className="glass-card" key={skill._id || `${skill.name}-${index}`}>
                 <div className="glass-icon">

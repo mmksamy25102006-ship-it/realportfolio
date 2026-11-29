@@ -1,25 +1,10 @@
 import { useEffect, useState } from "react";
 import AdminNav from "../components/AdminNav";
 import { skillsAPI } from "../services/api";
+import { getSkillIcon, resolveSkillIconKey } from "../utils/skillIcons";
 import "./Admin.css";
 
-const emptyForm = { name: "", icon: "code", order: 0 };
-
-const ICON_OPTIONS = [
-  "react",
-  "javascript",
-  "css",
-  "html",
-  "bootstrap",
-  "github",
-  "vscode",
-  "node",
-  "express",
-  "mongodb",
-  "python",
-  "figma",
-  "code",
-];
+const emptyForm = { name: "", order: 0 };
 
 export default function AdminSkills() {
   const [skills, setSkills] = useState([]);
@@ -59,7 +44,6 @@ export default function AdminSkills() {
   const openEditModal = (skill) => {
     setForm({
       name: skill.name,
-      icon: skill.icon || "code",
       order: skill.order ?? 0,
     });
     setEditId(skill._id);
@@ -83,7 +67,7 @@ export default function AdminSkills() {
 
     const payload = {
       name: form.name.trim(),
-      icon: form.icon,
+      icon: resolveSkillIconKey(form.name),
       order: Number(form.order),
     };
 
@@ -114,6 +98,9 @@ export default function AdminSkills() {
       showAlert("error", "Delete failed.");
     }
   };
+
+  const autoIconKey = resolveSkillIconKey(form.name);
+  const AutoIcon = getSkillIcon(autoIconKey);
 
   return (
     <div className="admin-page">
@@ -155,31 +142,36 @@ export default function AdminSkills() {
                     </td>
                   </tr>
                 ) : (
-                  skills.map((skill) => (
-                    <tr key={skill._id}>
-                      <td style={{ fontWeight: 600, color: "#fff" }}>{skill.name}</td>
-                      <td>{skill.icon || "code"}</td>
-                      <td>{skill.order}</td>
-                      <td>
-                        <div style={{ display: "flex", gap: 8 }}>
-                          <button
-                            className="admin-btn admin-btn-secondary"
-                            style={{ padding: "6px 14px", fontSize: "0.85rem" }}
-                            onClick={() => openEditModal(skill)}
-                          >
-                            Edit
-                          </button>
-                          <button
-                            className="admin-btn admin-btn-danger"
-                            style={{ padding: "6px 14px", fontSize: "0.85rem" }}
-                            onClick={() => handleDelete(skill._id, skill.name)}
-                          >
-                            Delete
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  ))
+                  skills.map((skill) => {
+                    const Icon = getSkillIcon(skill.icon || skill.name);
+                    return (
+                      <tr key={skill._id}>
+                        <td style={{ fontWeight: 600, color: "#fff" }}>{skill.name}</td>
+                        <td title={skill.icon || "code"}>
+                          <Icon size={22} />
+                        </td>
+                        <td>{skill.order}</td>
+                        <td>
+                          <div style={{ display: "flex", gap: 8 }}>
+                            <button
+                              className="admin-btn admin-btn-secondary"
+                              style={{ padding: "6px 14px", fontSize: "0.85rem" }}
+                              onClick={() => openEditModal(skill)}
+                            >
+                              Edit
+                            </button>
+                            <button
+                              className="admin-btn admin-btn-danger"
+                              style={{ padding: "6px 14px", fontSize: "0.85rem" }}
+                              onClick={() => handleDelete(skill._id, skill.name)}
+                            >
+                              Delete
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })
                 )}
               </tbody>
             </table>
@@ -205,14 +197,21 @@ export default function AdminSkills() {
               </div>
 
               <div>
-                <label>Icon</label>
-                <select name="icon" value={form.icon} onChange={handleChange}>
-                  {ICON_OPTIONS.map((icon) => (
-                    <option key={icon} value={icon}>
-                      {icon}
-                    </option>
-                  ))}
-                </select>
+                <label>Icon (auto from name)</label>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 12,
+                    padding: "10px 12px",
+                    border: "1px solid #2a2a2a",
+                    borderRadius: 8,
+                    color: "#aaa",
+                  }}
+                >
+                  <AutoIcon size={28} />
+                  <span>{autoIconKey}</span>
+                </div>
               </div>
 
               <div>
