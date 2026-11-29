@@ -29,6 +29,11 @@ export default function AdminNav() {
           </Link>
         </li>
         <li>
+          <Link to="/admin/skills" className={isActive("/admin/skills")}>
+            Skills
+          </Link>
+        </li>
+        <li>
           <Link to="/admin/messages" className={isActive("/admin/messages")}>
             Messages
           </Link>

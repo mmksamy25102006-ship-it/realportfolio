@@ -32,6 +32,14 @@ export const projectsAPI = {
   delete: (id) => api.delete(`/projects/${id}`),
 };
 
+// Skills API
+export const skillsAPI = {
+  getAll: () => api.get("/skills"),
+  create: (data) => api.post("/skills", data),
+  update: (id, data) => api.put(`/skills/${id}`, data),
+  delete: (id) => api.delete(`/skills/${id}`),
+};
+
 // Messages API
 export const messagesAPI = {
   send: (data) => api.post("/messages", data),         // public

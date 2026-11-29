@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import AdminNav from "../components/AdminNav";
-import { projectsAPI, messagesAPI } from "../services/api";
+import { projectsAPI, messagesAPI, skillsAPI } from "../services/api";
 import "./Admin.css";
 
 export default function AdminDashboard() {
   const [stats, setStats] = useState({
     totalProjects: 0,
     featuredProjects: 0,
+    totalSkills: 0,
     totalMessages: 0,
     unreadMessages: 0,
   });
@@ -17,17 +18,20 @@ export default function AdminDashboard() {
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        const [projRes, msgRes] = await Promise.all([
+        const [projRes, skillRes, msgRes] = await Promise.all([
           projectsAPI.getAll(),
+          skillsAPI.getAll(),
           messagesAPI.getAll(),
         ]);
 
         const projects = projRes.data;
+        const skills = skillRes.data;
         const messages = msgRes.data;
 
         setStats({
           totalProjects: projects.length,
           featuredProjects: projects.filter((p) => p.featured).length,
+          totalSkills: skills.length,
           totalMessages: messages.length,
           unreadMessages: messages.filter((m) => m.status === "unread").length,
         });
@@ -63,6 +67,10 @@ export default function AdminDashboard() {
               <div className="admin-stat-card">
                 <div className="admin-stat-number">{stats.featuredProjects}</div>
                 <div className="admin-stat-label">Featured Projects</div>
+              </div>
+              <div className="admin-stat-card">
+                <div className="admin-stat-number">{stats.totalSkills}</div>
+                <div className="admin-stat-label">Total Skills</div>
               </div>
               <div className="admin-stat-card">
                 <div className="admin-stat-number">{stats.totalMessages}</div>
@@ -120,6 +128,11 @@ export default function AdminDashboard() {
               <Link to="/admin/projects">
                 <button className="admin-btn admin-btn-primary" style={{ marginRight: "12px" }}>
                   Manage Projects
+                </button>
+              </Link>
+              <Link to="/admin/skills">
+                <button className="admin-btn admin-btn-secondary" style={{ marginRight: "12px" }}>
+                  Manage Skills
                 </button>
               </Link>
               <Link to="/admin/messages">

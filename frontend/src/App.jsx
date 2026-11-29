@@ -13,6 +13,7 @@ import Footer from "./components/Footer";
 import AdminLogin from "./pages/AdminLogin";
 import AdminDashboard from "./pages/AdminDashboard";
 import AdminProjects from "./pages/AdminProjects";
+import AdminSkills from "./pages/AdminSkills";
 import AdminMessages from "./pages/AdminMessages";
 import ProtectedRoute from "./components/ProtectedRoute";
 
@@ -67,6 +68,14 @@ function App() {
           element={
             <ProtectedRoute>
               <AdminProjects />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/skills"
+          element={
+            <ProtectedRoute>
+              <AdminSkills />
             </ProtectedRoute>
           }
         />

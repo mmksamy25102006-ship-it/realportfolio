@@ -53,6 +53,7 @@ app.use(express.urlencoded({ extended: false }));
 app.use("/api/auth", require("./routes/authRoutes"));
 app.use("/api/projects", require("./routes/projectRoutes"));
 app.use("/api/messages", require("./routes/messageRoutes"));
+app.use("/api/skills", require("./routes/skillRoutes"));
 
 // Health check
 app.get("/", (req, res) => {
