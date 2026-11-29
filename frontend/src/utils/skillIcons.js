@@ -19,6 +19,9 @@ import {
   FaCode,
   FaPaintBrush,
   FaCloud,
+  FaRobot,
+  FaBrain,
+  FaMagic,
 } from "react-icons/fa";
 import {
   SiTypescript,
@@ -93,8 +96,24 @@ import {
   SiStripe,
   SiPaypal,
   SiBlender,
+  SiGooglegemini,
+  SiClaude,
+  SiAnthropic,
+  SiPerplexity,
+  SiHuggingface,
+  SiLangchain,
+  SiOllama,
+  SiGithubcopilot,
+  SiMistralai,
+  SiReplicate,
+  SiElevenlabs,
+  SiWindsurf,
+  SiN8N,
+  SiZapier,
+  SiChatbot,
 } from "react-icons/si";
 import { VscVscode } from "react-icons/vsc";
+import { MdAutoAwesome } from "react-icons/md";
 
 const normalize = (value) =>
   String(value || "")
@@ -198,6 +217,33 @@ const ICON_ENTRIES = [
   { keys: ["stripe"], Icon: SiStripe },
   { keys: ["paypal"], Icon: SiPaypal },
   { keys: ["blender"], Icon: SiBlender },
+  { keys: ["chatgpt", "chat gpt", "openai", "open ai", "gpt"], Icon: FaRobot },
+  { keys: ["gemini", "google gemini"], Icon: SiGooglegemini },
+  { keys: ["claude", "claude ai"], Icon: SiClaude },
+  { keys: ["anthropic"], Icon: SiAnthropic },
+  { keys: ["perplexity", "perplexity ai"], Icon: SiPerplexity },
+  { keys: ["huggingface", "hugging face"], Icon: SiHuggingface },
+  { keys: ["langchain"], Icon: SiLangchain },
+  { keys: ["ollama", "llama"], Icon: SiOllama },
+  { keys: ["github copilot", "copilot"], Icon: SiGithubcopilot },
+  { keys: ["mistral", "mistral ai"], Icon: SiMistralai },
+  { keys: ["replicate"], Icon: SiReplicate },
+  { keys: ["elevenlabs", "eleven labs"], Icon: SiElevenlabs },
+  { keys: ["windsurf"], Icon: SiWindsurf },
+  { keys: ["n8n"], Icon: SiN8N },
+  { keys: ["zapier"], Icon: SiZapier },
+  { keys: ["chatbot"], Icon: SiChatbot },
+  { keys: ["cursor"], Icon: FaCode },
+  {
+    keys: ["midjourney", "dall-e", "dalle", "dall e", "sora", "stable diffusion"],
+    Icon: MdAutoAwesome,
+  },
+  { keys: ["generative ai", "gen ai", "genai"], Icon: MdAutoAwesome },
+  {
+    keys: ["ai", "artificial intelligence", "machine learning", "ml", "deep learning"],
+    Icon: FaBrain,
+  },
+  { keys: ["magic", "prompt engineering", "prompting"], Icon: FaMagic },
   { keys: ["code"], Icon: FaCode },
 ];
 
