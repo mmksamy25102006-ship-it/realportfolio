@@ -204,3 +204,12 @@ CLIENT_URL=https://your-portfolio.vercel.app
 ---
 
 © 2026 Kumar • Built with React + Node.js + MongoDB
+
+## Copyright
+
+© 2026 Muthukumarasamy. All rights reserved.
+
+This project is presented for portfolio review
+and educational evaluation.
+
+Contact the author for permission to reuse any code.
